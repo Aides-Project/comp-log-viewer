@@ -14,7 +14,7 @@ Revoking the binding, disabling the Area or uninstalling stops access. The compo
 
 1. In **Log Viewer**, select the file. Enter a level, a literal source or message fragment, or inclusive time bounds such as 2026-01-01T08:00:00+08:00. Empty bounds cover all times. A bounded query skips lines without a usable timestamp when a time bound is set.
 2. Choose **Read from start** to inspect numbered lines and continue through pages. **Follow end** starts with recent complete lines and checks for additions while visible. Pause, resume, or jump to the top or bottom of the loaded results. Start a new read after changing filters. A long pause can expire the cursor. After rotation or truncation, stop and reselect the file. A directly bound replacement needs a new grant.
-3. For example, use synthetic text `2026-01-01T00:00:00Z ERROR [build] Missing header` or JSON Lines `{"level":"error","source":"build","message":"Missing header"}` with a final newline. Filter for **Error** and **build**. Expect the message “Missing header”. Partial lines wait for the next newline. Invalid UTF-8 and lines over 4096 bytes are skipped. An incomplete page is flagged. Large files viewed from the end may have unknown line numbers.
+3. For example, use synthetic text `2026-01-01T00:00:00Z ERROR [build] Missing module` or JSON Lines `{"level":"error","source":"build","message":"Missing module"}` with a final newline. Filter for **Error** and **build**. Expect the message “Missing module”. Partial lines wait for the next newline. Invalid UTF-8 and lines over 4096 bytes are skipped. An incomplete page is flagged. Large files viewed from the end may have unknown line numbers.
 4. To discuss a line, copy its reference, choose a **local model** and **Local logs** in the same Area, then paste the reference with “Explain this build failure”. Review the exact message and destination before approving. Only the line number and screened message can be returned. The reference expires in 10 minutes and becomes invalid after any file change. If no reference is available, check the line locally. Never paste the raw log into Chat.
 5. The **Recent errors** Widget requires one directly bound file. It counts error and fatal levels among the latest 100 complete lines in the last 256 KiB. The time is the UTC sampling time. An unavailable count is not zero. For a different sample, use the View filters and inspect the matching records.
 
@@ -42,3 +42,14 @@ node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256
 ~~~
 
 Use the verified archive only in a disposable development host. Exercise stale grants, revoked access, oversized lines and changed files with synthetic data. A successful offline test does not authorize an installation or publication. See [AGENTS.md](AGENTS.md).
+
+### Isolated macOS check
+
+Use a debug AidesServer with the four log profiles, Python 3 and lsof. The test starts a new loopback host with a temporary home, creates a synthetic picker grant, pairs a second test client and removes the workspace when finished. Give it an absolute path to the debug executable and a freshly verified ZIP.
+
+~~~sh
+export AIDES_DEBUG_SERVER=/absolute/path/to/debug/AidesServer
+node scripts/isolated.mjs dist/log-viewer-1.0.0.zip
+~~~
+
+Expect the host to reject cross-device reads, stale references, hidden content requests and replacement links. The test checks split credentials, incomplete UTF-8, pagination, file rotation, handle release, accurate error counts and source retention after uninstall. It does not send data to any model.

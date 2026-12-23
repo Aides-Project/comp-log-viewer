@@ -28,7 +28,7 @@
       "mode": "first",
       "level": "error",
       "source": "BUILD",
-      "keyword": "Header",
+      "keyword": "Module",
       "from": "2026-01-01T00:00:00Z",
       "to": "2026-01-01T00:00:00Z",
       "limit": 1
@@ -40,7 +40,7 @@
           "time": "2026-01-01T00:00:00Z",
           "level": "error",
           "source": "build",
-          "message": "Missing header",
+          "message": "Missing module",
           "reference": "fixture-line"
         }
       ],
@@ -249,7 +249,7 @@
           "time": "2026-01-01T00:00:00Z",
           "level": "error",
           "source": "build",
-          "message": "Missing header",
+          "message": "Missing module",
           "reference": "fixture-line"
         }
       ],
@@ -275,7 +275,7 @@
           "time": "2026-01-01T00:00:00Z",
           "level": "error",
           "source": "build",
-          "message": "Missing header",
+          "message": "Missing module",
           "reference": "fixture-line",
           "headers": {}
         }
@@ -301,7 +301,7 @@
           "time": "2026-01-01T00:00:00Z",
           "level": "error",
           "source": "build",
-          "message": "Missing header",
+          "message": "Missing module",
           "reference": "fixture-line"
         }
       ],
@@ -326,7 +326,7 @@
           "time": "2026-01-01T00:00:00Z",
           "level": "error",
           "source": "build",
-          "message": "Missing header",
+          "message": "Missing module",
           "reference": "fixture-line"
         }
       ],
@@ -363,7 +363,7 @@
     },
     "output": {
       "line": 2,
-      "message": "Missing header"
+      "message": "Missing module"
     },
     "expect": "accept"
   },
@@ -559,7 +559,7 @@
       "mode": "first",
       "level": "error",
       "source": "BUILD",
-      "keyword": "Header",
+      "keyword": "Module",
       "from": "2026-01-01T00:00:00Z",
       "to": "2026-01-01T00:00:00Z",
       "limit": 1
@@ -575,7 +575,7 @@
       "mode": "first",
       "level": "error",
       "source": "BUILD",
-      "keyword": "Header",
+      "keyword": "Module",
       "from": "2026-01-01T00:00:00Z",
       "to": "2026-01-01T00:00:00Z",
       "limit": 1
@@ -591,7 +591,7 @@
       "mode": "first",
       "level": "error",
       "source": "BUILD",
-      "keyword": "Header",
+      "keyword": "Module",
       "from": "2026-01-01T00:00:00Z",
       "to": "2026-01-01T00:00:00Z",
       "limit": 1
@@ -607,7 +607,7 @@
       "mode": "first",
       "level": "error",
       "source": "BUILD",
-      "keyword": "Header",
+      "keyword": "Module",
       "from": "2026-01-01T00:00:00Z",
       "to": "2026-01-01T00:00:00Z",
       "limit": 1
