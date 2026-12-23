@@ -30,7 +30,12 @@ test('The only automatic View request lists names. Reading rows requires a choic
 test('Only counts and freshness can reach the Widget', () => {
   assert.equal(widget.target, manifest.views[0].id)
   assert.deepEqual(widget.dataSources.map(item => item.operation), ['summary'])
-  assert.deepEqual(widget.dataSources[0].input, {window:100})
+  assert.deepEqual(widget.dataSources[0].input, {})
+  const {window} = widget.configuration.properties
+  assert.equal(window.type, 'integer')
+  assert.deepEqual([window.minimum, window.default, window.maximum], [1,100,200])
+  assert.equal(widget.configuration.additionalProperties, false)
+  assert.ok(en['ui.log.window'] && zh['ui.log.window'])
   assert.deepEqual(widget.layout.flatMap(control => control.fields), ['errors','asOf'])
   const row = logs.operations.find(o => o.id === 'summary').output.properties.items
   assert.equal(row.maxItems, 1)

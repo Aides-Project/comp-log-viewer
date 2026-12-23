@@ -36,10 +36,10 @@
   "column.source": "Source",
   "column.message": "Message",
   "widget.errors.name": "Recent errors",
-  "widget.access": "Error and fatal entries in up to 100 recent complete lines, with sample time.",
+  "widget.access": "Error and fatal entries among recent complete lines, with sample time.",
   "widget.empty": "Bind one file to count errors.",
   "widget.error": "Count unavailable. Check file access and line format.",
-  "widget.count": "Errors and fatal events · Last 100 lines",
+  "widget.count": "Errors and fatal events",
   "widget.time": "Sampled at (UTC)",
   "ui.log.choose": "Choose a log file",
   "ui.log.empty": "No files available",
@@ -71,5 +71,8 @@
   "ui.log.info": "Info",
   "ui.log.warn": "Warning",
   "ui.log.error": "Error",
-  "ui.log.fatal": "Fatal"
+  "ui.log.fatal": "Fatal",
+  "widget.window": "Recent lines (1–200)",
+  "widget.windowHint": "Count complete lines in the last 256 KiB of one file. Defaults to 100 lines.",
+  "ui.log.window": "Recent lines"
 }

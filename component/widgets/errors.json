@@ -5,14 +5,26 @@
   "accessibility": "@l10n:widget.access",
   "emptyState": "@l10n:widget.empty",
   "errorState": "@l10n:widget.error",
+  "configuration": {
+    "type": "object",
+    "properties": {
+      "window": {
+        "type": "integer",
+        "title": "@l10n:widget.window",
+        "description": "@l10n:widget.windowHint",
+        "minimum": 1,
+        "maximum": 200,
+        "default": 100
+      }
+    },
+    "additionalProperties": false
+  },
   "dataSources": [
     {
       "id": "counts",
       "name": "@l10n:widget.errors.name",
       "operation": "summary",
-      "input": {
-        "window": 100
-      }
+      "input": {}
     }
   ],
   "layout": [

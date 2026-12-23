@@ -16,7 +16,7 @@ Revoking the binding, disabling the Area or uninstalling stops access. The compo
 2. Choose **Read from start** to inspect numbered lines and continue through pages. **Follow end** starts with recent complete lines and checks for additions while visible. Pause, resume, or jump to the top or bottom of the loaded results. Start a new read after changing filters. A long pause can expire the cursor. After rotation or truncation, stop and reselect the file. A directly bound replacement needs a new grant.
 3. For example, use synthetic text `2026-01-01T00:00:00Z ERROR [build] Missing module` or JSON Lines `{"level":"error","source":"build","message":"Missing module"}` with a final newline. Filter for **Error** and **build**. Expect the message “Missing module”. Partial lines wait for the next newline. Invalid UTF-8 and lines over 4096 bytes are skipped. An incomplete page is flagged. Large files viewed from the end may have unknown line numbers.
 4. To discuss a line, copy its reference, choose a **local model** and **Local logs** in the same Area, then paste the reference with “Explain this build failure”. Review the exact message and destination before approving. Only the line number and screened message can be returned. The reference expires in 10 minutes and becomes invalid after any file change. If no reference is available, check the line locally. Never paste the raw log into Chat.
-5. The **Recent errors** Widget requires one directly bound file. It counts error and fatal levels among the latest 100 complete lines in the last 256 KiB. The time is the UTC sampling time. An unavailable count is not zero. For a different sample, use the View filters and inspect the matching records.
+5. The **Recent errors** Widget requires one directly bound file. It counts error and fatal levels among the most recent complete lines in the last 256 KiB. Set **Recent lines** to 1–200 in the Widget binding. The default is 100. The time is the UTC sampling time. An unavailable count is not zero.
 
 The English dictionary is the fallback. Simplified Chinese ships alongside it. Add languages as separate files in component/locales. The native reader consumes the ui.log.* entries directly. Static page analysis can list these as unused.
 
@@ -24,11 +24,11 @@ The English dictionary is the fallback. Simplified Chinese ships alongside it. A
 
 仅在工作区主机上为当前领域绑定一个只读文件，或授予一个目录列举和读取权限。无需全盘访问权限。打开“日志查看器”，选择日志文件，按时间、级别、来源和消息关键词筛选。时间使用带时区的 ISO 8601 格式。选“从头读取”可逐页检查带行号的记录。“跟随末尾”只在页面可见时检查新增内容，可暂停、继续或跳转到结果顶部和底部。日志轮换、截断、撤权或引用失效后，请核对权限并重新选择文件。
 
-“近期错误”仅支持直接绑定单个文件，显示最近最多 100 个完整行中的错误和致命错误总数与采样时间。缺少可靠统计时不显示零。日志中的命令和链接只作为数据。需要解释构建失败时，复制一条可用的行引用，在同一领域选择本地模型和“本机日志”连接器，粘贴引用后单独核准。文件发生变化或超过 10 分钟需要重新选择。不要粘贴原始日志。组件不写文件，不保存日志副本，不向外部服务发送内容。卸载后原文件仍保留，聊天记录按宿主规则保留。
+“近期错误”仅支持直接绑定单个文件，显示最近完整行中的错误和致命错误总数与采样时间。可在小组件绑定中设置最近行数（1–200），默认为 100。缺少可靠统计时不显示零。日志中的命令和链接只作为数据。需要解释构建失败时，复制一条可用的行引用，在同一领域选择本地模型和“本机日志”连接器，粘贴引用后单独核准。文件发生变化或超过 10 分钟需要重新选择。不要粘贴原始日志。组件不写文件，不保存日志副本，不向外部服务发送内容。卸载后原文件仍保留，聊天记录按宿主规则保留。
 
 ## Development
 
-Use Node.js 24.12 or newer. Set AIDES_COMPONENT_CLI to the absolute path to cli/index.mts in a reviewed checkout of [Aides component tools](https://github.com/Aides-Project/components). Keep the two workflow pins synchronized. Run these checks in a clean checkout with an empty dist folder.
+Use Node.js 24.12 or newer. Set AIDES_COMPONENT_CLI to the absolute path to cli/index.mts in a reviewed checkout supporting the Aides 0.8.0 host contract of [Aides component tools](https://github.com/Aides-Project/components). Keep the two workflow pins synchronized. Run these checks in a clean checkout with an empty dist folder.
 
 ~~~sh
 for check in inspect validate locales test

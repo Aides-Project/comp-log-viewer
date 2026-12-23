@@ -36,10 +36,10 @@
   "column.source": "来源",
   "column.message": "消息",
   "widget.errors.name": "近期错误",
-  "widget.access": "最近最多 100 个完整行中的错误和致命错误总数，以及采样时间。",
+  "widget.access": "所选范围内完整行的错误和致命错误总数，以及采样时间。",
   "widget.empty": "请绑定单个文件以统计错误。",
   "widget.error": "无法统计，请检查文件访问权限和行格式。",
-  "widget.count": "错误与致命错误 · 最近 100 行",
+  "widget.count": "错误与致命错误",
   "widget.time": "采样时间（UTC）",
   "ui.log.choose": "选择日志文件",
   "ui.log.empty": "没有可用文件",
@@ -71,5 +71,8 @@
   "ui.log.info": "信息",
   "ui.log.warn": "警告",
   "ui.log.error": "错误",
-  "ui.log.fatal": "致命"
+  "ui.log.fatal": "致命",
+  "widget.window": "最近行数（1–200）",
+  "widget.windowHint": "统计单个文件末尾 256 KiB 内的完整行。默认最近 100 行。",
+  "ui.log.window": "最近行数"
 }
