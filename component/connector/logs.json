@@ -1,0 +1,249 @@
+{
+  "resources": [
+    {
+      "id": "logs",
+      "type": "directory"
+    }
+  ],
+  "operations": [
+    {
+      "id": "list",
+      "name": "Choose a log file",
+      "aliases": [
+        "选择日志文件"
+      ],
+      "description": "List files under the single approved source on this workspace host.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "handle": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "handle",
+                "name"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 200
+          },
+          "more": {
+            "type": "boolean"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10200
+          }
+        },
+        "required": [
+          "items",
+          "more",
+          "offset"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "read"
+      ],
+      "resources": [
+        "logs"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "file",
+        "action": "list",
+        "profile": {
+          "id": "logs.list"
+        }
+      }
+    },
+    {
+      "id": "page",
+      "name": "Read filtered lines",
+      "aliases": [
+        "读取筛选后的日志行"
+      ],
+      "description": "Read one redacted window on this workspace host. Continue only with the matching file, filters and cursor.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "handle": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "first",
+              "next",
+              "tail"
+            ]
+          },
+          "cursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "",
+              "all",
+              "trace",
+              "debug",
+              "info",
+              "warn",
+              "warning",
+              "error",
+              "fatal"
+            ]
+          },
+          "source": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "keyword": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "from": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "to": {
+            "type": "string",
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "handle"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "line": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "time": {
+                  "type": "string"
+                },
+                "level": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                },
+                "reference": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "line",
+                "time",
+                "level",
+                "source",
+                "message",
+                "reference"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 100
+          },
+          "cursor": {
+            "type": "string"
+          },
+          "more": {
+            "type": "boolean"
+          },
+          "partial": {
+            "type": "boolean"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "truncated",
+              "rotated"
+            ]
+          }
+        },
+        "required": [
+          "items",
+          "cursor",
+          "more",
+          "partial",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "read"
+      ],
+      "resources": [
+        "logs"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "file",
+        "action": "read",
+        "profile": {
+          "id": "logs.page"
+        }
+      }
+    }
+  ]
+}

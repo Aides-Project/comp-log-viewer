@@ -1,12 +1,28 @@
 {
   "schemaVersion": 1,
-  "id": "writing",
-  "name": "Writing",
+  "id": "log-viewer",
+  "name": "Log Viewer",
   "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
-  "description": "Polish a paragraph while preserving its meaning.",
+  "minAidesVersion": "0.8.0",
+  "description": "Filter and follow local logs, count recent errors and review a selected line.",
   "license": "MIT",
-  "skills": [
-    { "id": "example", "name": "Edit prose", "entry": "skills/example/SKILL.md" }
+  "keywords": [
+    "logs",
+    "log viewer",
+    "build failure",
+    "JSON Lines",
+    "follow log",
+    "日志",
+    "构建失败",
+    "错误日志",
+    "查看日志",
+    "日志跟随"
+  ],
+  "connectors": [
+    {
+      "id": "logs",
+      "name": "Local logs",
+      "entry": "connector/logs.json"
+    }
   ]
 }

@@ -1,0 +1,444 @@
+[
+  {
+    "connector": "logs",
+    "operation": "list",
+    "caller": "view",
+    "input": {
+      "offset": 0,
+      "limit": 20
+    },
+    "output": {
+      "items": [
+        {
+          "handle": "fixture-handle",
+          "name": "build.log"
+        }
+      ],
+      "more": false,
+      "offset": 1
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "logs",
+    "operation": "page",
+    "caller": "view",
+    "input": {
+      "handle": "fixture-handle",
+      "mode": "first",
+      "level": "error",
+      "source": "BUILD",
+      "keyword": "Header",
+      "from": "2026-01-01T00:00:00Z",
+      "to": "2026-01-01T00:00:00Z",
+      "limit": 1
+    },
+    "output": {
+      "items": [
+        {
+          "line": 2,
+          "time": "2026-01-01T00:00:00Z",
+          "level": "error",
+          "source": "build",
+          "message": "Missing header",
+          "reference": "fixture-line"
+        }
+      ],
+      "cursor": "fixture-cursor",
+      "more": true,
+      "partial": false,
+      "status": "ok"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "logs",
+    "operation": "page",
+    "caller": "view",
+    "input": {
+      "handle": "fixture-handle",
+      "mode": "tail"
+    },
+    "output": {
+      "items": [
+        {
+          "line": 0,
+          "time": "2026-01-01T00:00:00Z",
+          "level": "error",
+          "source": "build",
+          "message": "[redacted]",
+          "reference": ""
+        }
+      ],
+      "cursor": "fixture-cursor",
+      "more": false,
+      "partial": true,
+      "status": "ok"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "logs",
+    "operation": "page",
+    "caller": "view",
+    "input": {
+      "handle": "fixture-handle",
+      "mode": "next",
+      "cursor": "fixture-cursor"
+    },
+    "output": {
+      "items": [],
+      "cursor": "",
+      "more": false,
+      "partial": false,
+      "status": "rotated"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "logs",
+    "operation": "page",
+    "caller": "view",
+    "input": {
+      "handle": "fixture-handle",
+      "mode": "next",
+      "cursor": "fixture-cursor"
+    },
+    "output": {
+      "items": [],
+      "cursor": "",
+      "more": false,
+      "partial": false,
+      "status": "truncated"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "logs",
+    "operation": "list",
+    "caller": "view",
+    "input": {
+      "path": "/tmp/example"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "logs",
+    "operation": "list",
+    "caller": "view",
+    "input": {
+      "limit": 201
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "logs",
+    "operation": "list",
+    "caller": "view",
+    "input": {
+      "offset": -1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "logs",
+    "operation": "list",
+    "caller": "view",
+    "input": {
+      "offset": 10001
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "logs",
+    "operation": "page",
+    "caller": "view",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "logs",
+    "operation": "page",
+    "caller": "view",
+    "input": {
+      "handle": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "logs",
+    "operation": "page",
+    "caller": "view",
+    "input": {
+      "handle": "fixture-handle",
+      "path": "example"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "logs",
+    "operation": "page",
+    "caller": "view",
+    "input": {
+      "handle": "fixture-handle",
+      "limit": 101
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "logs",
+    "operation": "page",
+    "caller": "view",
+    "input": {
+      "handle": "fixture-handle",
+      "limit": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "logs",
+    "operation": "page",
+    "caller": "view",
+    "input": {
+      "handle": "fixture-handle",
+      "mode": "all"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "logs",
+    "operation": "page",
+    "caller": "view",
+    "input": {
+      "handle": "fixture-handle",
+      "keyword": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "logs",
+    "operation": "page",
+    "caller": "view",
+    "input": {
+      "handle": "fixture-handle",
+      "level": "custom"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "logs",
+    "operation": "page",
+    "caller": "view",
+    "input": {
+      "handle": "fixture-handle",
+      "regex": ".*"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "logs",
+    "operation": "page",
+    "caller": "view",
+    "input": {
+      "handle": "fixture-handle"
+    },
+    "output": {
+      "items": [
+        {
+          "line": 2,
+          "time": "2026-01-01T00:00:00Z",
+          "level": "error",
+          "source": "build",
+          "message": "Missing header",
+          "reference": "fixture-line"
+        }
+      ],
+      "cursor": "fixture-cursor",
+      "more": true,
+      "partial": false,
+      "status": "ok",
+      "raw": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "logs",
+    "operation": "page",
+    "caller": "view",
+    "input": {
+      "handle": "fixture-handle"
+    },
+    "output": {
+      "items": [
+        {
+          "line": 2,
+          "time": "2026-01-01T00:00:00Z",
+          "level": "error",
+          "source": "build",
+          "message": "Missing header",
+          "reference": "fixture-line",
+          "headers": {}
+        }
+      ],
+      "cursor": "fixture-cursor",
+      "more": true,
+      "partial": false,
+      "status": "ok"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "logs",
+    "operation": "page",
+    "caller": "view",
+    "input": {
+      "handle": "fixture-handle"
+    },
+    "output": {
+      "items": [
+        {
+          "line": -1,
+          "time": "2026-01-01T00:00:00Z",
+          "level": "error",
+          "source": "build",
+          "message": "Missing header",
+          "reference": "fixture-line"
+        }
+      ],
+      "cursor": "fixture-cursor",
+      "more": true,
+      "partial": false,
+      "status": "ok"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "logs",
+    "operation": "page",
+    "caller": "view",
+    "input": {
+      "handle": "fixture-handle"
+    },
+    "output": {
+      "items": [
+        {
+          "line": 2,
+          "time": "2026-01-01T00:00:00Z",
+          "level": "error",
+          "source": "build",
+          "message": "Missing header",
+          "reference": "fixture-line"
+        }
+      ],
+      "cursor": "fixture-cursor",
+      "more": true,
+      "partial": false,
+      "status": "unknown"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "logs",
+    "operation": "list",
+    "caller": "agent",
+    "input": {
+      "offset": 0,
+      "limit": 20
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "logs",
+    "operation": "list",
+    "caller": "widget",
+    "input": {
+      "offset": 0,
+      "limit": 20
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "logs",
+    "operation": "list",
+    "caller": "script",
+    "input": {
+      "offset": 0,
+      "limit": 20
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "logs",
+    "operation": "list",
+    "caller": "automation",
+    "input": {
+      "offset": 0,
+      "limit": 20
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "logs",
+    "operation": "page",
+    "caller": "agent",
+    "input": {
+      "handle": "fixture-handle",
+      "mode": "first",
+      "level": "error",
+      "source": "BUILD",
+      "keyword": "Header",
+      "from": "2026-01-01T00:00:00Z",
+      "to": "2026-01-01T00:00:00Z",
+      "limit": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "logs",
+    "operation": "page",
+    "caller": "widget",
+    "input": {
+      "handle": "fixture-handle",
+      "mode": "first",
+      "level": "error",
+      "source": "BUILD",
+      "keyword": "Header",
+      "from": "2026-01-01T00:00:00Z",
+      "to": "2026-01-01T00:00:00Z",
+      "limit": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "logs",
+    "operation": "page",
+    "caller": "script",
+    "input": {
+      "handle": "fixture-handle",
+      "mode": "first",
+      "level": "error",
+      "source": "BUILD",
+      "keyword": "Header",
+      "from": "2026-01-01T00:00:00Z",
+      "to": "2026-01-01T00:00:00Z",
+      "limit": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "logs",
+    "operation": "page",
+    "caller": "automation",
+    "input": {
+      "handle": "fixture-handle",
+      "mode": "first",
+      "level": "error",
+      "source": "BUILD",
+      "keyword": "Header",
+      "from": "2026-01-01T00:00:00Z",
+      "to": "2026-01-01T00:00:00Z",
+      "limit": 1
+    },
+    "expect": "deny"
+  }
+]
