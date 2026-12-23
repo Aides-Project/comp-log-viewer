@@ -339,6 +339,179 @@
   },
   {
     "connector": "logs",
+    "operation": "summary",
+    "caller": "widget",
+    "input": {
+      "window": 100
+    },
+    "output": {
+      "items": [
+        {
+          "errors": 1,
+          "asOf": "2026-01-01T00:00:00Z"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "logs",
+    "operation": "extract",
+    "caller": "agent",
+    "input": {
+      "reference": "fixture-line"
+    },
+    "output": {
+      "line": 2,
+      "message": "Missing header"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "logs",
+    "operation": "summary",
+    "caller": "widget",
+    "input": {
+      "window": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "logs",
+    "operation": "summary",
+    "caller": "widget",
+    "input": {
+      "window": 201
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "logs",
+    "operation": "summary",
+    "caller": "widget",
+    "input": {
+      "handle": "fixture-handle"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "logs",
+    "operation": "summary",
+    "caller": "widget",
+    "input": {},
+    "output": {
+      "items": [
+        {
+          "errors": 1,
+          "asOf": "2026-01-01T00:00:00Z",
+          "message": "text"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "logs",
+    "operation": "extract",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "logs",
+    "operation": "extract",
+    "caller": "agent",
+    "input": {
+      "reference": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "logs",
+    "operation": "extract",
+    "caller": "agent",
+    "input": {
+      "handle": "fixture-handle"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "logs",
+    "operation": "extract",
+    "caller": "agent",
+    "input": {
+      "reference": "fixture-line",
+      "line": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "logs",
+    "operation": "extract",
+    "caller": "agent",
+    "input": {
+      "reference": "fixture-line",
+      "path": "build.log"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "logs",
+    "operation": "extract",
+    "caller": "agent",
+    "input": {
+      "reference": "fixture-line"
+    },
+    "output": {
+      "line": 0,
+      "message": "text"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "logs",
+    "operation": "extract",
+    "caller": "agent",
+    "input": {
+      "reference": "fixture-line"
+    },
+    "output": {
+      "line": 1,
+      "message": "text",
+      "source": "build"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "logs",
+    "operation": "extract",
+    "caller": "agent",
+    "input": {
+      "reference": "fixture-line"
+    },
+    "output": {
+      "line": 1,
+      "message": "text",
+      "path": "build.log"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "logs",
+    "operation": "extract",
+    "caller": "agent",
+    "input": {
+      "reference": "fixture-line"
+    },
+    "output": {
+      "line": 1,
+      "message": "text",
+      "items": []
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "logs",
     "operation": "list",
     "caller": "agent",
     "input": {
@@ -438,6 +611,78 @@
       "from": "2026-01-01T00:00:00Z",
       "to": "2026-01-01T00:00:00Z",
       "limit": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "logs",
+    "operation": "summary",
+    "caller": "view",
+    "input": {
+      "window": 100
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "logs",
+    "operation": "summary",
+    "caller": "agent",
+    "input": {
+      "window": 100
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "logs",
+    "operation": "summary",
+    "caller": "script",
+    "input": {
+      "window": 100
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "logs",
+    "operation": "summary",
+    "caller": "automation",
+    "input": {
+      "window": 100
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "logs",
+    "operation": "extract",
+    "caller": "view",
+    "input": {
+      "reference": "fixture-line"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "logs",
+    "operation": "extract",
+    "caller": "widget",
+    "input": {
+      "reference": "fixture-line"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "logs",
+    "operation": "extract",
+    "caller": "script",
+    "input": {
+      "reference": "fixture-line"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "logs",
+    "operation": "extract",
+    "caller": "automation",
+    "input": {
+      "reference": "fixture-line"
     },
     "expect": "deny"
   }

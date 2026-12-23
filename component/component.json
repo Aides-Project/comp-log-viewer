@@ -24,5 +24,41 @@
       "name": "Local logs",
       "entry": "connector/logs.json"
     }
+  ],
+  "skills": [
+    {
+      "id": "explain",
+      "name": "Explain a log line",
+      "entry": "skills/explain/SKILL.md",
+      "requires": [
+        "connector:logs"
+      ],
+      "aliases": [
+        "inspect a log line",
+        "explain build failure",
+        "解释日志行",
+        "排查构建失败"
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "viewer",
+      "name": "Log Viewer",
+      "entry": "views/viewer.json",
+      "requires": [
+        "connector:logs"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "errors",
+      "name": "Recent errors",
+      "entry": "widgets/errors.json",
+      "requires": [
+        "connector:logs"
+      ]
+    }
   ]
 }

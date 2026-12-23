@@ -1,0 +1,191 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.viewer.name",
+  "accessibility": "@l10n:view.access",
+  "emptyState": "@l10n:view.empty",
+  "errorState": "@l10n:view.error",
+  "state": {
+    "offset": 0,
+    "handle": "",
+    "mode": "first",
+    "limit": 50,
+    "level": "all",
+    "keyword": "",
+    "source": "",
+    "from": "",
+    "to": ""
+  },
+  "dataSources": [
+    {
+      "id": "files",
+      "operation": "list",
+      "name": "@l10n:source.files",
+      "input": {
+        "offset": "$state.offset",
+        "limit": 100
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "page",
+      "operation": "page",
+      "name": "@l10n:action.page",
+      "input": {
+        "handle": "$state.handle",
+        "mode": "$state.mode",
+        "limit": "$state.limit",
+        "level": "$state.level",
+        "keyword": "$state.keyword",
+        "source": "$state.source",
+        "from": "$state.from",
+        "to": "$state.to"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:field.binding"
+    },
+    {
+      "type": "number",
+      "id": "offset",
+      "title": "@l10n:field.offset",
+      "integer": true,
+      "required": true
+    },
+    {
+      "type": "picker",
+      "id": "handle",
+      "title": "@l10n:source.files",
+      "required": true,
+      "source": "files",
+      "fields": [
+        "handle",
+        "name"
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "segmented",
+          "id": "mode",
+          "title": "@l10n:field.mode",
+          "options": [
+            "first",
+            "tail"
+          ],
+          "optionLabels": [
+            "@l10n:mode.first",
+            "@l10n:mode.tail"
+          ]
+        },
+        {
+          "type": "number",
+          "id": "limit",
+          "title": "@l10n:field.limit",
+          "integer": true,
+          "required": true
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "picker",
+          "id": "level",
+          "title": "@l10n:field.level",
+          "options": [
+            "all",
+            "trace",
+            "debug",
+            "info",
+            "warn",
+            "error",
+            "fatal"
+          ],
+          "optionLabels": [
+            "@l10n:level.all",
+            "@l10n:level.trace",
+            "@l10n:level.debug",
+            "@l10n:level.info",
+            "@l10n:level.warn",
+            "@l10n:level.error",
+            "@l10n:level.fatal"
+          ]
+        },
+        {
+          "type": "input",
+          "id": "source",
+          "title": "@l10n:field.source"
+        }
+      ]
+    },
+    {
+      "type": "input",
+      "id": "keyword",
+      "title": "@l10n:field.keyword"
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "input",
+          "id": "from",
+          "title": "@l10n:field.from"
+        },
+        {
+          "type": "input",
+          "id": "to",
+          "title": "@l10n:field.to"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "@l10n:help.time"
+    },
+    {
+      "type": "button",
+      "action": "page",
+      "title": "@l10n:action.page"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:help.partial"
+    },
+    {
+      "type": "result",
+      "title": "@l10n:result.lines",
+      "action": "page",
+      "itemsKey": "items",
+      "fields": [
+        "line",
+        "time",
+        "level",
+        "source",
+        "message"
+      ],
+      "columns": {
+        "line": {
+          "label": "@l10n:column.line"
+        },
+        "time": {
+          "label": "@l10n:column.time"
+        },
+        "level": {
+          "label": "@l10n:column.level"
+        },
+        "source": {
+          "label": "@l10n:column.source"
+        },
+        "message": {
+          "label": "@l10n:column.message"
+        }
+      }
+    }
+  ]
+}

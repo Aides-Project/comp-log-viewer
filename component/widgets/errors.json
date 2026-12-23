@@ -1,0 +1,36 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:widget.errors.name",
+  "target": "viewer",
+  "accessibility": "@l10n:widget.access",
+  "emptyState": "@l10n:widget.empty",
+  "errorState": "@l10n:widget.error",
+  "dataSources": [
+    {
+      "id": "counts",
+      "name": "@l10n:widget.errors.name",
+      "operation": "summary",
+      "input": {
+        "window": 100
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "stat",
+      "title": "@l10n:widget.count",
+      "source": "counts",
+      "fields": [
+        "errors"
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "@l10n:widget.time",
+      "source": "counts",
+      "fields": [
+        "asOf"
+      ]
+    }
+  ]
+}
