@@ -1,34 +1,74 @@
 # Log Viewer
 
-A read-only Aides component for inspecting UTF-8 text and JSON Lines on the workspace host. Requires Aides 0.8.0 or newer with the log profiles of host file v1. The client and server must both support this capability. Use the official signed catalog for production.
+## Overview
 
-## Access and retention
+Use Log Viewer to investigate a failed build or watch a service log on your Aides workspace host. It reads UTF-8 text and JSON Lines. You can inspect a file locally and ask a local model about one line you approve.
 
-Enable the installation in the intended Area and bind **Local logs** on the workspace host. Select one external file with read access or one directory with list and read access. Only select a directory if every direct child can be listed. Do not grant writes, output, transfer, full disk access or an account. A different machine cannot read through this binding.
+## Features
 
-The host lists file names in batches and reads a file only after selection. A query inspects at most 256 KiB. It returns up to 100 matching lines, possibly none even if another page exists. Time bounds are inclusive ISO 8601 instants with an offset. Source and message filters are literal, case-insensitive and run on the redacted projection. This component cannot execute logs or send them to a service. Redaction is conservative and cannot guarantee removal of every sensitive detail.
+- Filter by level, source, message or time. Source and message filters match literal text in the redacted results, ignoring case.
+- Page through numbered lines or follow new entries while the View is visible. Pause and resume following, or jump to the top or bottom of the loaded results.
+- Track errors and fatal events with the **Recent errors** Widget. It shows a count and a UTC sample time. If the Widget cannot read the file, it reports the count as unavailable.
+- Use **Explain a log line** in Chat to discuss a specific message. The Skill treats commands and links in the log as data.
 
-Revoking the binding, disabling the Area or uninstalling stops access. The component has no database, persistent file copy or migration. Original files remain under your control. Host activity and any Chat history have their own retention. Keep the previous verified version if an upgrade fails. After a host restart or grant change, reselect the file.
+## Getting started
 
-## Inspect a failed build
+1. Install Log Viewer from the official signed Aides catalog. Add it to the Area where you want to inspect logs and enable it.
+2. On the workspace host, bind **Local logs** to one file for reading. To choose among files, bind one directory instead and allow listing and reading. The Widget requires a direct file binding.
+3. Open **Log Viewer**, select the file and choose **Read from start**. Use **Next page** to keep reading. Each query scans up to 256 KiB and returns up to 100 matches. A page can be empty even when more pages are available.
+4. To watch new entries, choose **Follow end**. It starts with recent complete lines. Start a new read after changing filters or if a long pause expires the cursor.
 
-1. In **Log Viewer**, select the file. Enter a level, a literal source or message fragment, or inclusive time bounds such as 2026-01-01T08:00:00+08:00. Empty bounds cover all times. A bounded query skips lines without a usable timestamp when a time bound is set.
-2. Choose **Read from start** to inspect numbered lines and continue through pages. **Follow end** starts with recent complete lines and checks for additions while visible. Pause, resume, or jump to the top or bottom of the loaded results. Start a new read after changing filters. A long pause can expire the cursor. After rotation or truncation, stop and reselect the file. A directly bound replacement needs a new grant.
-3. For example, use synthetic text `2026-01-01T00:00:00Z ERROR [build] Missing module` or JSON Lines `{"level":"error","source":"build","message":"Missing module"}` with a final newline. Filter for **Error** and **build**. Expect the message “Missing module”. Partial lines wait for the next newline. Invalid UTF-8 and lines over 4096 bytes are skipped. An incomplete page is flagged. Large files viewed from the end may have unknown line numbers.
-4. To discuss a line, copy its reference, choose a **local model** and **Local logs** in the same Area, then paste the reference with “Explain this build failure”. Review the exact message and destination before approving. Only the line number and screened message can be returned. The reference expires in 10 minutes and becomes invalid after any file change. If no reference is available, check the line locally. Never paste the raw log into Chat.
-5. The **Recent errors** Widget requires one directly bound file. It counts error and fatal levels among the most recent complete lines in the last 256 KiB. Set **Recent lines** to 1–200 in the Widget binding. The default is 100. The time is the UTC sampling time. An unavailable count is not zero.
+## Examples
 
-The English dictionary is the fallback. Simplified Chinese ships alongside it. Add languages as separate files in component/locales. The native reader consumes the ui.log.* entries directly. Static page analysis can list these as unused.
+### Find a failed build
 
-## 中文使用说明
+Try either of these sample records in a test file. End each line with a newline.
+
+~~~text
+2026-01-01T00:00:00Z ERROR [build] Missing module
+~~~
+
+~~~json
+{"level":"error","source":"build","message":"Missing module"}
+~~~
+
+Set **Level** to **Error**, enter `build` in **Source** and choose **Read from start**. Look for “Missing module”. Leave both time fields empty to include the undated JSON record. For the timestamped record, try setting both bounds to `2026-01-01T08:00:00+08:00`. Bounds include the endpoints and use ISO 8601 with a time zone. A time filter skips entries without a usable timestamp.
+
+### Ask about the message
+
+Choose **Copy line reference** for a numbered result. In the same Area, select a local model and **Local logs** in Chat. Paste the reference with “Explain this build failure”. Review the exact message and destination before approving the request. The model can receive only the line number and screened message from the connector. A reference expires after 10 minutes or any file change. If a reference is unavailable, inspect the line locally. Never paste raw logs into Chat.
+
+### Count recent errors
+
+Bind **Recent errors** to a single file. Set **Recent lines** to a value from 1 to 200. The default is 100. The Widget counts error and fatal entries among that many recent complete lines within the last 256 KiB of the file.
+
+### 中文使用说明
 
 仅在工作区主机上为当前领域绑定一个只读文件，或授予一个目录列举和读取权限。无需全盘访问权限。打开“日志查看器”，选择日志文件，按时间、级别、来源和消息关键词筛选。时间使用带时区的 ISO 8601 格式。选“从头读取”可逐页检查带行号的记录。“跟随末尾”只在页面可见时检查新增内容，可暂停、继续或跳转到结果顶部和底部。日志轮换、截断、撤权或引用失效后，请核对权限并重新选择文件。
 
 “近期错误”仅支持直接绑定单个文件，显示最近完整行中的错误和致命错误总数与采样时间。可在小组件绑定中设置最近行数（1–200），默认为 100。缺少可靠统计时不显示零。日志中的命令和链接只作为数据。需要解释构建失败时，复制一条可用的行引用，在同一领域选择本地模型和“本机日志”连接器，粘贴引用后单独核准。文件发生变化或超过 10 分钟需要重新选择。不要粘贴原始日志。组件不写文件，不保存日志副本，不向外部服务发送内容。卸载后原文件仍保留，聊天记录按宿主规则保留。
 
+## Requirements
+
+Use Aides 0.8.0 or later. Both client and server must support the log profiles of the host file v1 capability. No service account is required. Only the Chat workflow needs a local model. The interface supports English and Simplified Chinese.
+
+The reader waits for a newline before showing a partial line. It skips invalid UTF-8 and lines over 4,096 bytes, and flags incomplete pages. When reading from the end of a large file, line number 0 means the line number is unknown.
+
+Reselect the file after a host restart, a grant change, rotation or truncation. If a directly bound file is replaced, grant access to the replacement separately. Keep the previous verified version if an upgrade fails.
+
+## Permissions
+
+The connector has read-only access on the workspace host. A different device cannot read through this binding. The View lists file names in batches and reads lines after you select a file. Grant directory access only if every direct child may be listed. No write, output, transfer or full disk access is needed.
+
+Log Viewer cannot execute log content or send it to an external service. Redaction may leave sensitive details. Sharing one line with a local model requires separate approval.
+
+Revoking the binding, disabling the Area or uninstalling stops access. Log Viewer has no database, persistent copy of your logs or data migration. Your original files remain in place. Aides manages activity and Chat history separately.
+
 ## Development
 
-Use Node.js 24.12 or newer. Set AIDES_COMPONENT_CLI to the absolute path to cli/index.mts in a reviewed checkout supporting the Aides 0.8.0 host contract of [Aides component tools](https://github.com/Aides-Project/components). Keep the two workflow pins synchronized. Run these checks in a clean checkout with an empty dist folder.
+English is the fallback. Add translations as separate files under `component/locales`. The native reader consumes `ui.log.*` keys directly, so static page analysis may report them as unused.
+
+Use Node.js 24.12 or newer. Check out [Aides component tools](https://github.com/Aides-Project/components) at the revision pinned in [Checks](.github/workflows/check.yml). Set `AIDES_COMPONENT_CLI` to the absolute path to `cli/index.mts` in that checkout. Keep the two workflow pins synchronized. Run these checks in a clean checkout with an empty dist folder.
 
 ~~~sh
 for check in inspect validate locales test
@@ -53,3 +93,11 @@ node scripts/isolated.mjs dist/log-viewer-1.0.0.zip
 ~~~
 
 Expect the host to reject cross-device reads, stale references, hidden content requests and replacement links. The test checks split credentials, incomplete UTF-8, pagination, file rotation, handle release, accurate error counts and source retention after uninstall. It does not send data to any model.
+
+## Contributing
+
+Follow the [contribution guide](CONTRIBUTING.md) and [development checklist](AGENTS.md). Include synthetic regression cases and document any compatibility or permission changes in the [changelog](CHANGELOG.md). Keep generated archives out of Git. Official GitHub Releases provide release notes only. Independent forks manage their own distribution.
+
+## License
+
+[MIT](LICENSE). Retain the copyright and permission notice in copies.
