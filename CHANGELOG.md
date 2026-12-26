@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.0
+
+### Added
+
+- Show one reviewed log line and its number in a temporary Chat card on the requesting device. The local model receives only the approved result. Commands and links remain plain text.
+- Explain the review and temporary display in English and Simplified Chinese.
+
+### Changed
+
+- Require Aides 0.8.3 with file v1 and chatSummary v1 support. File access remains read-only.
+
 ## 1.0.0
 
 ### Added

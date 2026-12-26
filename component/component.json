@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "log-viewer",
   "name": "Log Viewer",
-  "version": "1.0.0",
-  "minAidesVersion": "0.8.0",
+  "version": "1.1.0",
+  "minAidesVersion": "0.8.3",
   "description": "Filter and follow local logs, count recent errors and review a selected line.",
   "license": "MIT",
   "keywords": [

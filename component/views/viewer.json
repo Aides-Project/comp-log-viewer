@@ -4,6 +4,18 @@
   "accessibility": "@l10n:view.access",
   "emptyState": "@l10n:view.empty",
   "errorState": "@l10n:view.error",
+  "chat": [
+    {
+      "mode": "temporary",
+      "connector": "logs",
+      "operation": "extract",
+      "layout": "text",
+      "fields": [
+        "line",
+        "message"
+      ]
+    }
+  ],
   "state": {
     "offset": 0,
     "handle": "",

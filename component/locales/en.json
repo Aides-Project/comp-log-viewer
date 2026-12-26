@@ -65,7 +65,7 @@
   "ui.log.none": "No matches on this page",
   "ui.log.copy": "Copy line reference",
   "ui.log.copied": "Line reference copied",
-  "ui.log.hint": "Paste the reference into a local model chat, select this connector and approve the request. The reference expires after 10 minutes or when the file changes.",
+  "ui.log.hint": "Paste one reference into Chat with a local model and this connector selected. Review the line and destination. After approval, a temporary card shows the line number and redacted message on this device. The reference expires after 10 minutes or when the file changes.",
   "ui.log.trace": "Trace",
   "ui.log.debug": "Debug",
   "ui.log.info": "Info",

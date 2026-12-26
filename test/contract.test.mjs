@@ -6,7 +6,7 @@ import manifest from '../component/component.json' with {type: 'json'}
 import cases from './fixtures/contracts.json' with {type: 'json'}
 
 test('One local read-only source and one caller per profile', () => {
-  assert.equal(manifest.minAidesVersion, '0.8.0')
+  assert.equal(manifest.minAidesVersion, '0.8.3')
   assert.deepEqual(logs.resources, [{id:'logs', type:'directory'}])
   assert.deepEqual(Object.keys(logs).sort(), ['operations','resources'])
   for (const op of logs.operations) {

@@ -685,5 +685,85 @@
       "reference": "fixture-line"
     },
     "expect": "deny"
+  },
+  {
+    "connector": "logs",
+    "operation": "extract",
+    "caller": "agent",
+    "input": {
+      "reference": "fixture-line"
+    },
+    "output": {
+      "line": 7,
+      "message": "构建失败 · echo sample · [check](example.invalid/test)"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "logs",
+    "operation": "extract",
+    "caller": "agent",
+    "input": {
+      "reference": "fixture-line"
+    },
+    "output": {
+      "line": 7,
+      "message": "构建失败 · echo sample · [check](example.invalid/test)",
+      "reference": "fixture-line"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "logs",
+    "operation": "extract",
+    "caller": "agent",
+    "input": {
+      "reference": "fixture-line"
+    },
+    "output": {
+      "line": 7,
+      "message": "构建失败 · echo sample · [check](example.invalid/test)",
+      "command": "echo sample"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "logs",
+    "operation": "extract",
+    "caller": "agent",
+    "input": {
+      "reference": "fixture-line"
+    },
+    "output": {
+      "line": 7,
+      "message": "构建失败 · echo sample · [check](example.invalid/test)",
+      "url": "https://example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "logs",
+    "operation": "extract",
+    "caller": "agent",
+    "input": {
+      "reference": "fixture-line"
+    },
+    "output": {
+      "line": 7,
+      "message": [
+        "unexpected"
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "logs",
+    "operation": "extract",
+    "caller": "agent",
+    "input": {
+      "reference": "fixture-line"
+    },
+    "output": {},
+    "expect": "deny"
   }
 ]

@@ -40,7 +40,7 @@ async function call(endpoint, body) {
 }
 const pair = name => call('pair',{name,code:run(server,'invite')})
 const area = id()
-const api = (action,params) => call('components/manage',{action,...(['catalog','bind','invoke','page'].includes(action) ? {hostCapabilities:{file:1}} : {}),...params})
+const api = (action,params) => call('components/manage',{action,...(['catalog','bind','invoke','page'].includes(action) ? {hostCapabilities:{file:1,chatSummary:1}} : {}),...params})
 const catalog = () => api('catalog',{area,localeCapability:3})
 const edit = async (action,params) => api(action,{revision:(await catalog()).revision,...params})
 const denied = async (name,task) => {
@@ -97,6 +97,8 @@ try {
     const fields = row => ({area,binding:row.id,version:row.version,presentationVersion:4})
     const {page} = await api('page',fields(view))
     assert.equal(page.presentationVersion,4)
+    assert.deepEqual(page.chat,[{mode:'temporary',connector:'logs',operation:'extract',layout:'text',fields:['line','message']}])
+    await denied('missing chat capability',api('page',{...fields(view),hostCapabilities:{file:1}}))
     assert.equal(page.actions[0].operation,'page')
     assert.equal((await api('page',fields(widget))).page.dataSources[0].operation,'summary')
     const locales = (await catalog()).installations[0].locales
@@ -150,9 +152,14 @@ try {
   const page = (input={}) => read('page',{handle,...input})
   const second = await pair('Synthetic peer')
   token = second.token
-  await denied('paired peer listing',read('list'))
-  await denied('paired peer page',page())
+  const peerHandle = (await read('list')).items[0].handle
+  assert.ok(peerHandle && peerHandle !== handle)
+  await denied('paired peer using the original handle',page())
+  const peerRows = (await page({handle:peerHandle})).items
+  assert.equal(peerRows[1].message,'Missing module')
+  assert.ok(!JSON.stringify(peerRows).includes('token=fixture'))
   token = owner.token
+  await denied('host using peer handle',page({handle:peerHandle}))
   const alt = id()
   await call('areas',{id:alt,name:'Other',icon:'book'})
   await edit('join',{workspaceID,installation,generation,area:alt})
@@ -183,6 +190,15 @@ try {
   assert.equal((await page(next)).items[0].line,2)
   await denied('changed filter',page({...next,level:'debug'}))
   console.log('closed projections, literal filters, approval boundary and cursor passed')
+
+  const literal = '构建失败 · echo sample · [check](example.invalid/test)'
+  writeFileSync(file,'ERROR [build] '+literal+'\nWARN [build] https://example.invalid/test\nINFO [build] \n')
+  const evidence = (await page()).items
+  assert.equal(evidence[0].message,literal)
+  assert.ok(evidence[0].reference)
+  assert.equal(evidence[1].message,'[redacted]')
+  assert.ok(evidence.slice(1).every(row => !row.reference))
+  console.log('plain command and link text, URL suppression and empty message passed')
 
   // An empty match page can still carry a continuation.
   writeFileSync(file,'INFO ready\n'.repeat(512)+'ERROR [build] 缺少模块\n')

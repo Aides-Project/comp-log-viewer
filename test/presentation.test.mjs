@@ -83,3 +83,40 @@ test('Adding a partial locale needs only a JSON file', {skip:!process.env.AIDES_
   const archive = join(dir, pkg.filename)
   assert.equal(run('verify', archive, archive + '.sha256').sha256, pkg.sha256)
 })
+
+test('Chat has one temporary literal result and no active content or additional read', () => {
+  assert.deepEqual(view.chat, [{
+    mode:'temporary', connector:'logs', operation:'extract', layout:'text', fields:['line','message']
+  }])
+  assert.equal(widget.chat, undefined)
+  const [card] = view.chat
+  const op = logs.operations.find(o => o.id === card.operation)
+  assert.deepEqual(op.availability, ['agent'])
+  assert.deepEqual(op.output.required, card.fields)
+  assert.equal(op.output.properties.message.maxLength, 2048)
+  assert.equal(op.output.additionalProperties, false)
+  const result = view.layout.find(control => control.type === 'result')
+  for (const language of [en, zh]) {
+    for (const key of [view.title, view.emptyState, view.errorState, ...card.fields.map(f => result.columns[f].label)]) {
+      assert.ok(language[key.slice('@l10n:'.length)]?.trim())
+    }
+  }
+  assert.match(en['ui.log.hint'], /temporary card/)
+  assert.match(zh['ui.log.hint'], /临时卡片/)
+})
+
+test('CLI rejects a View read, a secret field, or a new action in a temporary card', {skip:!process.env.AIDES_COMPONENT_CLI}, t => {
+  const dir = mkdtempSync(join(tmpdir(), 'log-viewer-chat-'))
+  t.after(() => rmSync(dir, {recursive:true, force:true}))
+  const root = join(dir, 'component')
+  cpSync(new URL('../component/', import.meta.url), root, {recursive:true})
+  const validate = () => execFileSync(process.execPath, [process.env.AIDES_COMPONENT_CLI,'validate',root,'--json'], {stdio:'pipe'})
+  validate()
+  for (const change of [
+    {operation:'page',fields:['items.message']}, {fields:['line','reference']},
+    {action:'page'}, {url:'https://example.invalid'}
+  ]) {
+    writeFileSync(join(root,'views/viewer.json'), JSON.stringify({...view,chat:[{...view.chat[0],...change}]}))
+    assert.throws(validate, error => error.status > 0 && /chat/.test(error.stdout + error.stderr))
+  }
+})
