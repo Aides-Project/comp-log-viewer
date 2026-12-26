@@ -10,6 +10,8 @@
   "view.empty": "本次读取没有匹配行。请检查文件和筛选条件，或继续读取下一页。",
   "view.error": "请在工作区主机上检查访问权限。文件轮换或授权过期后，请重新选择文件。",
   "field.binding": "工作区主机与来源",
+  "field.line": "行号",
+  "field.message": "脱敏消息",
   "field.offset": "跳过的文件数（0–10,000）",
   "mode.first": "开头",
   "mode.tail": "末尾",

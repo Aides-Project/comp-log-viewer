@@ -97,6 +97,7 @@ test('Chat has one temporary literal result and no active content or additional 
   assert.equal(op.output.additionalProperties, false)
   const result = view.layout.find(control => control.type === 'result')
   for (const language of [en, zh]) {
+    for (const field of card.fields) assert.ok(language["field." + field]?.trim())
     for (const key of [view.title, view.emptyState, view.errorState, ...card.fields.map(f => result.columns[f].label)]) {
       assert.ok(language[key.slice('@l10n:'.length)]?.trim())
     }
