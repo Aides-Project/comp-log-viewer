@@ -68,7 +68,7 @@ Revoking the binding, disabling the Area or uninstalling stops access. Log Viewe
 
 English is the fallback. Add translations as separate files under `component/locales`. The native reader consumes `ui.log.*` keys directly, so static page analysis may report them as unused.
 
-Use Node.js 24.12 or newer. Check out [Aides component tools](https://github.com/Aides-Project/components) at the revision pinned in [Checks](.github/workflows/check.yml). Set `AIDES_COMPONENT_CLI` to the absolute path to `cli/index.mts` in that checkout. The development version requires tools supporting chatSummary v1. Until the pinned revision supports it, use the reviewed development checkout for local tests and keep the published workflow pins unchanged. Run these checks in a clean checkout with an empty dist folder.
+Use Node.js 24.12 or newer. Check out [Aides component tools](https://github.com/Aides-Project/components) at the revision pinned in [Checks](.github/workflows/check.yml). Set `AIDES_COMPONENT_CLI` to the absolute path to `cli/index.mts` in that checkout. The development version requires tools supporting chatSummary v1. Run these checks in a clean checkout with an empty dist folder.
 
 ~~~sh
 for check in inspect validate locales test
